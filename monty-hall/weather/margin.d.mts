@@ -1,0 +1,1 @@
+export function frame(time:number):string;
