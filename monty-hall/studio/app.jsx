@@ -82,8 +82,8 @@ function Lab() {
       </header>
       {screen?<Screening/>:projects ? (
         <article>
-          <h1>作品登记</h1>
-          <a style={{color:"#9ce7cc",fontSize:21}} href="./avoidance.html">▶ 第一期 · 为什么越想努力，反而越想逃避？</a>
+          <h1>作品登记</h1><a href="./avoidance.html" style={{color:"#ccc"}}>90 秒历史原型</a><br/>
+          <a style={{color:"#9ce7cc",fontSize:21}} href="../weather/Weather.html">▶ 第一期 · 为什么越想努力，反而越想逃避？</a>
           <p>在 monty-hall 目录准备好配乐后运行以下命令，检查关键帧。</p>
           {Object.entries(films).map(([key, film]) => (
             <section key={key}>

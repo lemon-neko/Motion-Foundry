@@ -8,7 +8,7 @@
   },
   "series": {
     "intelligence": {"name": "解构智能", "priority": 1, "topics": ["第一个 Token 怎样产生", "GPU 为什么适合大模型", "Agent 在循环什么", "为什么大模型需要 Harness"], "targetMinutes": [2, 8]},
-    "human": {"name": "人类使用说明书", "priority": 2, "topics": ["为什么越想努力越容易逃避", "评价体系怎样改变行为", "为什么知道道理却难以行动", "为什么闲下来反而焦虑"], "targetMinutes": [2, 5]},
+    "human": {"name": "内心天气", "priority": 2, "topics": ["为什么越想努力越容易逃避", "评价体系怎样改变行为", "为什么知道道理却难以行动", "为什么闲下来反而焦虑"], "targetMinutes": [2, 5]},
     "era": {"name": "时代观察者", "priority": 3, "topics": ["技术普及后什么构成壁垒", "为什么 AI 时代流行一人公司", "知识廉价后学习还有什么意义", "生产力增长后人们在竞争什么"], "targetMinutes": [5, 20]}
   },
   "treatments": {

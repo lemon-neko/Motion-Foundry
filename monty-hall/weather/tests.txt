@@ -1,0 +1,29 @@
+0 900 forward/reverse + 50 random OK
+1 180 forward/reverse + 50 random OK
+2 180 forward/reverse + 50 random OK
+3 180 forward/reverse + 50 random OK
+4 180 forward/reverse + 50 random OK
+5 180 forward/reverse + 50 random OK
+6 180 forward/reverse + 50 random OK
+7 300 forward/reverse + 50 random OK
+Weather
+stream,1080,1920,30.000000,900
+stream,30.000000,1408
+Spiral
+stream,1080,1920,10.000000,300
+stream,10.000000,470
+M01
+stream,540,960,6.000000,180
+M02
+stream,540,960,6.000000,180
+M03
+stream,540,960,6.000000,180
+M04
+stream,540,960,6.000000,180
+M05
+stream,540,960,6.000000,180
+M06
+stream,540,960,6.000000,180
+M07
+stream,1080,1920,10.000000,300
+SVG geometry hashes only. No external reviewers. Browser playback and Studio launch not verified. Scene export in Remotion is silent. Audio mixed separately.
