@@ -1,0 +1,28 @@
+name: Public workbench
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: monty-hall/package-lock.json
+      - run: node scripts/check-public.mjs --tree HEAD
+      - run: npm ci
+        working-directory: monty-hall
+      - run: npm run check:public
+        working-directory: monty-hall
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-foundry
+          path: |
+            monty-hall/studio/build/Motion-Foundry.html
+            LICENSE

@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Render outputs stay local. Shared media exclusions are in the root .gitignore.
+out
+public/score.wav
+public/score-*.wav
+
+public/fan-picture.mp4

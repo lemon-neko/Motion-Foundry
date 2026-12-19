@@ -1,0 +1,54 @@
+{
+  "name": "motion-foundry",
+  "version": "0.4.0",
+  "description": "A frame-driven playground for visual storytelling",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "5.3.1",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/player": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "esbuild": "0.28.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.548",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.2.7",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio src/lab/public-entry.tsx",
+    "lab:render": "remotion render src/lab/public-entry.tsx",
+    "storyboard": "node scripts/show-board.mjs",
+    "plan": "node scripts/production.mjs",
+    "quality": "node scripts/production.mjs --quality",
+    "prep": "python3 scripts/prepare.py",
+    "review": "node scripts/render.mjs --review",
+    "render": "node scripts/render.mjs",
+    "lint": "eslint src studio && tsc",
+    "studio": "node scripts/build-studio.mjs",
+    "studio:test": "esbuild scripts/lab-check.jsx --bundle --platform=node --packages=external --outfile=studio/build/check.cjs && node studio/build/check.cjs",
+    "test": "npm run test:public",
+    "check": "npm run check:public",
+    "safe:check": "node scripts/safe-check.mjs",
+    "check:public": "npm run lint:public && npm run test:public && npm run studio",
+    "test:public": "node --experimental-strip-types --test scripts/motion.test.mjs scripts/douyin.test.mjs scripts/beat-events.test.mjs && esbuild scripts/public-check.jsx --bundle --platform=node --packages=external --outfile=studio/build/public-check.cjs && node studio/build/public-check.cjs",
+    "lint:public": "tsc --project tsconfig.public.json",
+    "check:local": "npm run lint && npm run plan && npm run test:local && npm run studio",
+    "test:local": "node --experimental-strip-types --test scripts/*.test.mjs && node scripts/wave-check.mjs && npm run studio:test",
+    "dev:local": "node scripts/lab-entry.mjs studio",
+    "lab:render:local": "node scripts/lab-entry.mjs render"
+  }
+}

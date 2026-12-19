@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "files": ["src/lab/public-entry.tsx", "studio/Playground.tsx"],
+  "include": [],
+  "exclude": []
+}
