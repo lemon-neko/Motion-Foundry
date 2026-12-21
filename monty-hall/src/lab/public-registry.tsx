@@ -1,6 +1,7 @@
 import { neutralStudies } from "./NeutralEffects";
 import { mechanisms, palette, cues, scene, defaults } from "./Mechanisms";
 import { StableCamera, BeatImpact, CaptionHandoff } from "./Studies";
+import { claudePixelStudy } from "./ClaudePixel";
 import type { Study } from "./study";
 
 const portrait = { width: 720, height: 960, fps: 60, durationInFrames: 252 };
@@ -28,6 +29,7 @@ const camera = {
 const candidates: Study[] = [
   ...neutralStudies,
   ...patterns,
+  claudePixelStudy,
   {
     ...camera,
     id: "MotionStableCamera",
@@ -75,7 +77,7 @@ const candidates: Study[] = [
 const approved = [
   "MacroDive", "TypeStamp", "TraceHandoff", "DropRipple", "LatchRhythm", "CrackBloom",
   "IrisTransition", "BeatSync", "MotionAggregate", "MotionBranch", "MotionMatrix",
-  "MotionWave", "MotionLayers", "MotionStableCamera", "MotionBeatImpact", "MotionCaptionHandoff",
+  "MotionWave", "MotionLayers", "ClaudePixel", "MotionStableCamera", "MotionBeatImpact", "MotionCaptionHandoff",
 ];
 export const publicRegistry: Study[] = approved.map((id) => {
   const entry = candidates.find((study) => study.id === id);

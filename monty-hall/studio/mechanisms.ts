@@ -32,6 +32,13 @@ const entries = [
   ["MotionAggregate", "动态效果", "粒子聚合", "Assembly", "汇聚 点阵"],
   ["MotionBranch", "动态效果", "路径分流", "Routing", "分叉 轨迹"],
   ["MotionWave", "动态效果", "波纹扩散", "Propagation", "传播 延迟"],
+  [
+    "ClaudePixel",
+    "动态效果",
+    "像素伙伴",
+    "Pixel buddy",
+    "像素 机器人 角色 聚合 挥手 节拍 二次元",
+  ],
   ["MotionMatrix", "图形演示", "矩阵定位", "Intersection", "网格 交点"],
   ["MotionLayers", "图形演示", "切片展开", "Separation", "分层 剥离"],
   [

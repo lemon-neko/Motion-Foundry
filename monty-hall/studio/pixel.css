@@ -1,0 +1,240 @@
+/* Motion Foundry — pixel buddy edition.
+   Same mechanisms, same frame-driven core; a second skin only.
+   Scoped under .app-pixel so the studio edition is untouched.
+   Language: violet night, hard offset shadows, square corners,
+   monospace type, checkerboard floor. No blurred gradients. */
+.app-pixel {
+  --bg: #14101d;
+  --panel: #1d1729;
+  --panel-2: #251c38;
+  --faint: #2c2145;
+  --line: #463a63;
+  --line-soft: #352a50;
+  --ink: #fff4e0;
+  --mid: #d8c9ee;
+  --dim: #a293c4;
+  --accent: #ff8b5a;
+  --accent-hot: #ffb08a;
+  --accent-dim: #4a2b3d;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --shadow: 6px 6px 0 #0b0813;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "PingFang SC", sans-serif;
+  background:
+    repeating-conic-gradient(#171124 0% 25%, #14101d 0% 50%) 0 0 / 32px 32px;
+  min-height: 100dvh;
+}
+.app-pixel button,
+.app-pixel a {
+  border-radius: 0;
+  border-width: 2px;
+  letter-spacing: 0.04em;
+}
+.app-pixel button:hover,
+.app-pixel a:hover {
+  background: #33265a;
+  color: #fff;
+}
+.app-pixel button:active {
+  transform: translate(2px, 2px);
+}
+.app-pixel header {
+  background: #241a38;
+  border-bottom: 4px solid var(--accent);
+  box-shadow: 0 4px 0 #0b0813;
+}
+.app-pixel .brand {
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.app-pixel .editionTag {
+  background: var(--accent);
+  color: #2a150c;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border: 2px solid #0b0813;
+  box-shadow: 2px 2px 0 #0b0813;
+}
+.app-pixel .primary,
+.app-pixel .play {
+  background: var(--accent);
+  border: 2px solid #0b0813;
+  box-shadow: 3px 3px 0 #0b0813;
+  border-radius: 0;
+  color: #2a150c;
+}
+.app-pixel .primary:hover,
+.app-pixel .play:hover {
+  background: var(--accent-hot);
+  color: #2a150c;
+}
+.app-pixel .share {
+  border: 2px solid #0b0813;
+  box-shadow: 3px 3px 0 #0b0813;
+  background: #33265a;
+}
+.app-pixel nav,
+.app-pixel aside {
+  background: #1d1729;
+}
+.app-pixel .search {
+  border: 2px solid #0b0813;
+  border-radius: 0;
+  background: #120d1e;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.app-pixel .search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 #0b0813;
+}
+.app-pixel .categories button {
+  border: 2px solid #0b0813;
+  border-radius: 0;
+  background: #2c2145;
+  box-shadow: 2px 2px 0 #0b0813;
+}
+.app-pixel .categories button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #2a150c;
+  box-shadow: 2px 2px 0 #0b0813, inset 0 0 0 2px #ffd9c2;
+}
+.app-pixel .list button {
+  border: 2px solid transparent;
+}
+.app-pixel .list button[aria-current="true"] {
+  background: var(--accent);
+  color: #2a150c;
+  border-color: #0b0813;
+  box-shadow: 3px 3px 0 #0b0813, inset 0 0 0 2px #ffe3d0;
+}
+.app-pixel .list button[aria-current="true"] small {
+  color: #6e3418;
+}
+.app-pixel .thumb {
+  border: 2px solid #0b0813;
+  border-radius: 0;
+}
+.app-pixel h1 {
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 3px 3px 0 #0b0813;
+}
+.app-pixel .canvas {
+  border: 4px solid #0b0813;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #0b0813;
+  background:
+    repeating-conic-gradient(#1e1830 0% 25%, #17121c 0% 50%) 0 0 / 24px 24px;
+}
+.app-pixel .tools .play {
+  border-radius: 0;
+}
+.app-pixel .rail input::-webkit-slider-thumb {
+  border-radius: 0;
+  border-color: #0b0813;
+  box-shadow: 2px 2px 0 #0b0813;
+}
+.app-pixel .rail input::-moz-range-thumb {
+  border-radius: 0;
+  border-color: #0b0813;
+}
+.app-pixel .track div {
+  background: var(--accent);
+}
+.app-pixel .track i {
+  border-radius: 0;
+  border-color: #0b0813;
+  background: var(--ink);
+}
+.app-pixel .cues button {
+  border: 2px solid #0b0813;
+  border-radius: 0;
+  background: #251c38;
+  box-shadow: 3px 3px 0 #0b0813;
+}
+.app-pixel .cues button[aria-current="true"] {
+  background: var(--accent);
+  color: #2a150c;
+  box-shadow: 3px 3px 0 #0b0813, inset 0 0 0 2px #ffe3d0;
+}
+.app-pixel .cues button[aria-current="true"] small {
+  color: #6e3418;
+}
+.app-pixel .keyhint {
+  border: 2px solid #0b0813;
+  border-radius: 0;
+  background: #2c2145;
+}
+.app-pixel dialog {
+  border: 3px solid #0b0813;
+  border-radius: 0;
+  background: #241a38;
+  box-shadow: 8px 8px 0 #0b0813;
+}
+.app-pixel dialog textarea,
+.app-pixel code {
+  border: 2px solid #0b0813;
+  border-radius: 0;
+  background: #120d1e;
+}
+.app-pixel .toast {
+  border: 3px solid #0b0813;
+  border-radius: 0;
+  background: var(--accent);
+  color: #2a150c;
+  box-shadow: 4px 4px 0 #0b0813;
+  font-family: inherit;
+}
+.app-pixel .toggle input {
+  border-radius: 0;
+  border: 2px solid #0b0813;
+}
+.app-pixel .toggle input:before {
+  border-radius: 0;
+}
+.app-pixel aside section {
+  border-top: 2px dashed var(--line);
+}
+/* buddy card + mascot */
+.pixelBuddy {
+  margin: auto 14px 18px;
+  border: 3px solid #0b0813 !important;
+  background: #2c2145 !important;
+  box-shadow: 4px 4px 0 #0b0813;
+  padding: 10px 12px !important;
+  justify-content: flex-start !important;
+  text-align: left;
+  white-space: normal !important;
+}
+.pixelBuddy span {
+  display: block;
+  font-weight: 700;
+}
+.pixelBuddy small {
+  display: block;
+  color: var(--accent-hot);
+  margin-top: 3px;
+  font-weight: 400;
+}
+.pixelMascot {
+  flex: none;
+  image-rendering: pixelated;
+}
+.app-pixel .pixelMascot {
+  animation: pixel-bob 0.9s steps(2, end) infinite alternate;
+}
+@keyframes pixel-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-pixel .pixelMascot {
+    animation: none;
+  }
+  .app-pixel button:active {
+    transform: none;
+  }
+}

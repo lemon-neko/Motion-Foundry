@@ -26,6 +26,7 @@ import {
   filterCatalog,
   restoreMechanism as restore,
 } from "./mechanisms";
+import { PixelMascot } from "./PixelMascot";
 
 const repo = "https://github.com/lemon-neko/Motion-Foundry";
 
@@ -65,9 +66,11 @@ const cardSize = { width: "100%", height: "100%" };
 const Library = memo(function Library({
   id,
   select,
+  edition = "studio",
 }: {
   id: string;
   select: (study: Study) => void;
+  edition?: string;
 }) {
   const [query, search] = useState("");
   const [category, setCategory] = useState("");
@@ -166,6 +169,22 @@ const Library = memo(function Library({
           <button onClick={() => search("")}>无结果 · 清空搜索</button>
         )}
       </div>
+      {edition === "pixel" && (
+        <button
+          type="button"
+          className="pixelBuddy"
+          onClick={() => {
+            const buddy = catalog.find((s) => s.id === "ClaudePixel");
+            if (buddy) select(buddy);
+          }}
+        >
+          <PixelMascot size={52} />
+          <span>
+            你好，我是像素伙伴！
+            <small>点我看组装 &rarr; 挥手 &rarr; 节拍</small>
+          </span>
+        </button>
+      )}
     </nav>
   );
 });
@@ -474,6 +493,7 @@ function Stage({
           <output aria-live="off">
             {String(frame).padStart(3, "0")} <span>/ {last} F</span>
           </output>
+          <small className="keyhint">←/→ 逐帧 · Shift 10 帧</small>
           <select
             aria-label="播放速度"
             value={rate}
@@ -537,7 +557,9 @@ function Stage({
     </main>
   );
 }
-export function Playground() {
+export function Playground({
+  edition = "studio",
+}: { edition?: "studio" | "pixel" } = {}) {
   const [settings, changeSettings] = useState({ guides: false, ui: false });
   const [session, open] = useState(() => restore(location.hash));
   const [navigation, navigate] = useState(0);
@@ -602,18 +624,27 @@ export function Playground() {
     show("share");
   };
   return (
-    <>
+    <div className={"app app-" + edition}>
       <header>
         <div className="brand">
-          <svg viewBox="0 0 38 32" width="34" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M0 28 13 4h8L8 28zm13 0L26 4h9L22 28zm14 0 7-13v13z"
-            />
-          </svg>
+          {edition === "pixel" ? (
+            <PixelMascot size={36} />
+          ) : (
+            <svg viewBox="0 0 38 32" width="34" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M0 28 13 4h8L8 28zm13 0L26 4h9L22 28zm14 0 7-13v13z"
+              />
+            </svg>
+          )}
           Motion Foundry
+          {edition === "pixel" && <span className="editionTag">PIXEL</span>}
         </div>
-        <span className="version">Motion Library</span>
+        <span className="version">
+          {edition === "pixel"
+            ? "Pixel buddy edition"
+            : "Motion Library · " + catalog.length + " mechanisms"}
+        </span>
         <a className="repo" href={repo} target="_blank" rel="noreferrer">
           GitHub <Icon name="arrow" />
         </a>
@@ -627,7 +658,7 @@ export function Playground() {
         </button>
       </header>
       <div className="workspace">
-        <Library key={navigation} id={s.id} select={select} />
+        <Library key={navigation} id={s.id} select={select} edition={edition} />
         <PreviewSettings.Provider value={{ settings, change: changeSettings }}>
           <Stage
             key={s.id + "-" + session.frame + "-" + session.pinned}
@@ -683,6 +714,6 @@ export function Playground() {
           {message}
         </div>
       )}
-    </>
+    </div>
   );
 }

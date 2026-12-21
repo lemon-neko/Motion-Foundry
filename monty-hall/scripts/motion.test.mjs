@@ -5,6 +5,14 @@ import {
   sampleCamera,
   sampleImpact,
 } from "../src/motion/presets.ts";
+import {
+  assembleT,
+  bobCells,
+  isBlink,
+  quantize,
+  scatterVector,
+  steppedIndex,
+} from "../src/motion/pixel.ts";
 
 test("camera holds at each endpoint and gives the same pose when scrubbed backwards", () => {
   const previous = { x: 0, y: 0, span: 8 };
@@ -21,6 +29,25 @@ test("impact keeps its beat-relative shape across frame rates", () => {
   assert.equal(sampleImpact(67, 60, 30).push, 1);
   assert.deepEqual(sampleImpact(134, 120, 60), sampleImpact(67, 60, 30));
   assert.deepEqual(sampleImpact(88, 60, 30), { push: 0, sweep: 1 });
+});
+
+test("pixel steps quantize time and land on whole cells", () => {
+  assert.equal(steppedIndex(0, 30, 6), 0);
+  assert.equal(steppedIndex(4, 30, 6), 0);
+  assert.equal(steppedIndex(5, 30, 6), 1);
+  assert.equal(steppedIndex(179, 30, 6), 35);
+  assert.equal(quantize(27, 20), 20);
+  assert.equal(quantize(31, 20), 40);
+});
+
+test("pixel scatter is deterministic and assembly runs 0 to 1 in index order", () => {
+  assert.deepEqual(scatterVector(7), scatterVector(7));
+  assert.equal(assembleT(0, 10, 0), 0);
+  assert.equal(assembleT(9, 10, 1), 1);
+  assert.ok(assembleT(0, 10, 0.5) >= assembleT(9, 10, 0.5));
+  assert.equal(isBlink(13), true);
+  assert.equal(isBlink(0), false);
+  assert.deepEqual([0, 1, 2, 3].map(bobCells), [0, -1, 0, 1]);
 });
 
 test("caption handoff preserves both endpoints without two readable lines overlapping", () => {
