@@ -1,3 +1,4 @@
+import { styleInfo } from "../src/lab/StyleStudies";
 import {
   PreviewPanel,
   PreviewSettings,
@@ -95,22 +96,22 @@ const Library = memo(function Library({
     if (!matches.some((s) => s.id === id)) select(matches[0]);
   };
   return (
-    <nav aria-label="机制库">
+    <nav aria-label="风格与动效">
       <div className="libraryTitle">
-        <b>机制库</b>
+        <b>风格与动效</b>
         <small>{list.length}</small>
       </div>
       <label className="search">
         <Icon name="search" />
         <input
           type="search"
-          aria-label="搜索动效机制"
-          placeholder="搜推拉、粒子、落拍…"
+          aria-label="搜索风格与动效"
+          placeholder="搜水墨、剪纸、推拉…"
           value={query}
           onChange={(e) => search(e.target.value)}
         />
       </label>
-      <div className="categories" role="group" aria-label="按机制筛选">
+      <div className="categories" role="group" aria-label="分类筛选">
         {["", ...groups].map((group) => (
           <button
             type="button"
@@ -228,7 +229,7 @@ function Inspector({ study: s, values, change, tell, seek }: ControlsProps) {
         />
       )}
       <div className="sectionTop">
-        <b>镜头笔记</b>
+        <b>{styleInfo.has(s.id)?"风格笔记":"镜头笔记"}</b>
         <a
           href={repo + "/blob/main/monty-hall/src/lab/" + s.file}
           target="_blank"
@@ -238,6 +239,10 @@ function Inspector({ study: s, values, change, tell, seek }: ControlsProps) {
         </a>
       </div>
       <p>{s.note}</p>
+      {styleInfo.has(s.id) && <div className="styleLinks">
+        <small>适配动效</small>
+        {styleInfo.get(s.id)?.[8].map(id=><a key={id} href={catalog.find(item=>item.id===id)?.choices?.source ? "#study="+id+"&props="+encodeURIComponent(JSON.stringify({source:s.id})) : "#study="+id}>{catalog.find(item=>item.id===id)?.title} ↗</a>)}
+      </div>}
       {timing && (
         <div className="meta">
           <div>「{timing.phrase}」词首 <b>F{timing.wordFrame}</b></div>
@@ -254,6 +259,15 @@ function Inspector({ study: s, values, change, tell, seek }: ControlsProps) {
             <b>画面参数</b>
             <button onClick={() => change(s.defaults)}>重置</button>
           </div>
+          {Object.entries(s.choices ?? {}).map(([key, {label,options}]) => (
+            <label className="toggle" key={key}>
+              {label}
+              <select aria-label={label} value={String(values[key])}
+                onChange={e=>change({...values,[key]:e.target.value})}>
+                {Object.entries(options).map(([id,title])=><option key={id} value={id}>{title}</option>)}
+              </select>
+            </label>
+          ))}
           {Object.entries(s.ranges ?? {}).map(
             ([key, { label, min, max, unit }]) => (
               <label className="param" key={key}>
@@ -640,10 +654,11 @@ export function Playground({
           Motion Foundry
           {edition === "pixel" && <span className="editionTag">PIXEL</span>}
         </div>
+        {edition === "studio" && <a className="homeLink" href="#gallery">‹ 浏览</a>}
         <span className="version">
           {edition === "pixel"
             ? "Pixel buddy edition"
-            : "Motion Library · " + catalog.length + " mechanisms"}
+            : styleInfo.size + " 种画风 · " + (catalog.length-styleInfo.size) + " 项动效"}
         </span>
         <a className="repo" href={repo} target="_blank" rel="noreferrer">
           GitHub <Icon name="arrow" />

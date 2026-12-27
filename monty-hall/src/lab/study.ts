@@ -6,6 +6,7 @@ export type Study = {
   title: string;
   name: string;
   note: string;
+  tags?: string;
   file: string;
   group: string;
   sound?: boolean;
@@ -31,6 +32,7 @@ export type Study = {
     string,
     { label: string; min: number; max: number; unit: string }
   >;
+  choices?: Record<string,{label:string; options:Record<string,string>}>;
   switches?: Record<string, string>;
 };
 

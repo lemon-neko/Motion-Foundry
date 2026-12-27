@@ -14,6 +14,10 @@ export function propsFor(s: Study, raw: unknown): Record<string, unknown> {
     if (typeof n === "number" && Number.isInteger(n) && n >= min && n <= max)
       v[key] = n;
   }
+  for (const [key,{options}] of Object.entries(s.choices??{})){
+    const choice=input[key];
+    if(typeof choice==="string"&&Object.hasOwn(options,choice)) v[key]=choice;
+  }
   if (s.countLabel) {
     for (const key of ["count", "spread"] as const) {
       const n = input[key],

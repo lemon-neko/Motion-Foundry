@@ -1,3 +1,7 @@
+import {sampleEntries} from "../src/lab/MotionSamples";
+import { opticalEntries } from "../src/lab/OpticalStudies";
+import { styleEntries } from "../src/lab/StyleStudies";
+import { fieldEntries } from "../src/lab/FieldStudies";
 import { publicRegistry as registry } from "../src/lab/public-registry";
 import type { Study } from "../src/lab/study";
 import { restore, propsFor } from "./session";
@@ -5,6 +9,10 @@ import { restore, propsFor } from "./session";
 // The browser catalog is intentionally independent of the render compositions.
 // A new film does not automatically become a browsing category or a card.
 const entries = [
+  ...styleEntries,
+  fieldEntries[0],
+  ...opticalEntries,
+  ...fieldEntries.slice(1),
   [
     "MacroDive",
     "运镜",
@@ -58,6 +66,7 @@ const entries = [
   ],
   ["LatchRhythm", "声画节奏", "逐拍扣合", "Beat lock", "卡点 音效 扣合"],
   ["MotionBeatImpact", "声画节奏", "关键落拍", "Beat impact", "卡点 重拍 节拍"],
+  ...sampleEntries,
 ] as const;
 export const catalog = entries.map(([id, group, title, name, tags]) => {
   const study = registry.find((s) => s.id === id);

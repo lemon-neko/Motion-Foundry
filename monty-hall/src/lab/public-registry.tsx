@@ -1,3 +1,7 @@
+import { opticalStudies } from "./OpticalStudies";
+import { styleStudies } from "./StyleStudies";
+import { fields } from "./FieldStudies";
+import { samples } from "./MotionSamples";
 import { neutralStudies } from "./NeutralEffects";
 import { mechanisms, palette, cues, scene, defaults } from "./Mechanisms";
 import { StableCamera, BeatImpact, CaptionHandoff } from "./Studies";
@@ -27,6 +31,10 @@ const camera = {
 };
 // Public registry is an explicit selection of independent demonstrations.
 const candidates: Study[] = [
+  ...samples,
+  ...styleStudies,
+  ...opticalStudies,
+  ...fields,
   ...neutralStudies,
   ...patterns,
   claudePixelStudy,
@@ -75,6 +83,12 @@ const candidates: Study[] = [
 ];
 
 const approved = [
+  "DollyLock", "TileCascade", "DepthKnot", "ArmTrace", "TypeFlex", "CrossBeat",
+  "GlassBreak", "PaperPeel", "EmberCut", "WarpDive", "ShockLens", "ReedGlass", "WindDust",
+  "CoastIsland", "CoastNoir", "CoastPixel", "CoastGlass", "CoastCloud", "CoastPaint",
+  "CoastPrint", "CoastInk", "CoastWave", "CoastPaper", "CoastWood", "CoastPop", "CoastGrid", "CoastSwiss",
+  "LayerPass", "SplitDusk", "Alloy", "SeedGrid", "TypeRoll", "SwingPulse",
+  "DemoFocusPull", "DemoHelix", "DemoShaft", "DemoSlotChange", "DemoPress", "DemoFlip", "DemoContact", "DemoTransport", "DemoDays", "DemoStairs",
   "MacroDive", "TypeStamp", "TraceHandoff", "DropRipple", "LatchRhythm", "CrackBloom",
   "IrisTransition", "BeatSync", "MotionAggregate", "MotionBranch", "MotionMatrix",
   "MotionWave", "MotionLayers", "ClaudePixel", "MotionStableCamera", "MotionBeatImpact", "MotionCaptionHandoff",

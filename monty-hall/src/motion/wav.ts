@@ -20,3 +20,39 @@ export function monoWav(data: Int16Array, rate: number) {
     bytes += String.fromCharCode(...a.subarray(i, i + 8192));
   return "data:audio/wav;base64," + btoa(bytes);
 }
+
+const rate = 24000,
+  fps = 30;
+export function clickPcm(
+  duration: number,
+  beats: readonly number[],
+  strong: readonly number[] = [],
+) {
+  const samples = new Int16Array(duration * (rate / fps));
+  for (const frame of new Set([...beats, ...strong])) {
+    const isStrong = strong.includes(frame);
+    const start = frame * (rate / fps);
+    for (let i = 0; i < 1200 && start + i < samples.length; i++) {
+      const t = i / rate;
+      const amplitude = isStrong ? 6500 : 2700;
+      const tone = Math.sin(t * 2 * Math.PI * (isStrong ? 1250 : 580));
+      samples[start + i] = Math.max(
+        -32767,
+        Math.min(
+          32767,
+          samples[start + i] +
+            Math.round(amplitude * tone * Math.exp(-t * 110)),
+        ),
+      );
+    }
+  }
+  return samples;
+}
+
+export function clickTrack(
+  duration: number,
+  weak: readonly number[],
+  strong: readonly number[],
+) {
+  return monoWav(clickPcm(duration, weak, strong), rate);
+}

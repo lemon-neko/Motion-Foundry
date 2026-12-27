@@ -2,7 +2,7 @@ import { useId, useMemo, type ComponentType } from "react";
 import { Audio, useCurrentFrame } from "remotion";
 import { glide, mix, sampleImpact } from "../motion/presets";
 import { resolveAnchor } from "../motion/anchor.mjs";
-import { monoWav } from "../motion/wav";
+import { clickTrack } from "../motion/wav";
 import { portraitStudy } from "./portrait";
 import type { Study } from "./study";
 
@@ -119,22 +119,8 @@ function Stamp({ p, v }: View) {
   </>;
 }
 
-const rate = 24000, fps = 30;
+const fps = 30;
 const latchBeats = [42, 72, 102, 132, 162];
-export function clickPcm(duration: number, beats: readonly number[], strong: readonly number[] = []) {
-  const samples = new Int16Array(duration * (rate / fps));
-  for (const frame of new Set([...beats, ...strong])) {
-    const isStrong = strong.includes(frame);
-    const start = frame * (rate / fps);
-    for (let i = 0; i < 1200 && start + i < samples.length; i++) {
-      const t = i / rate;
-      const amplitude = isStrong ? 6500 : 2700;
-      const tone = Math.sin(t * 2 * Math.PI * (isStrong ? 1250 : 580));
-      samples[start + i] = Math.max(-32767, Math.min(32767, samples[start + i] + Math.round(amplitude * tone * Math.exp(-t * 110))));
-    }
-  }
-  return samples;
-}
 function Latch({ f, v }: View) {
   const gain = Number(v.strength) / 100;
   return <>
@@ -192,7 +178,7 @@ function Sync({ f, v }: Shot) {
 const strength = { min: 40, max: 140, unit: "%", label: "动作幅度" };
 const latchBase = landscape({ id: "LatchRhythm", title: "逐拍扣合", name: "Beat lock", group: "声画节奏", note: "比较两侧图形收紧与合成提示音的落点。", durationInFrames: 215, defaults: { strength: 100 }, ranges: { strength }, poster: 132, cues: [[42,"首拍"],[102,"第三拍"],[162,"收束"]] }, Latch);
 const latch: Study = { ...latchBase, sound: true, component: function Clip(v) {
-  const src = useMemo(() => monoWav(clickPcm(latchBase.durationInFrames, [], latchBeats), rate), []);
+  const src = useMemo(() => clickTrack(latchBase.durationInFrames, [], latchBeats), []);
   return <><latchBase.component {...v} /><Audio src={src} /></>;
 } };
 const sync = portraitStudy({ id: "BeatSync", title: "词拍联动", name: "Word to beat", file, group: "声画节奏", note: "拖动偏移，观察通用字形、提示音与节拍标记的相对时刻。", durationInFrames: 180, defaults: { offset: 0, snap: true }, ranges: { offset: { min: -15, max: 24, unit: "帧", label: "触发偏移" } }, switches: { snap: "吸附相邻节拍" }, poster: 64, cues: [[18,"预备"],[60,"触发"],[90,"回落"]], timingFor: synchronizedBeat, cuesFor: v => { const hit = synchronizedBeat(v).frame; return [[18,"预备"],[hit,"触发"],[hit + 30,"回落"]]; } }, Sync, 2);
@@ -207,7 +193,7 @@ export const neutralStudies: Study[] = [
   portraitStudy({ id: "IrisTransition", title: "穿孔换景", name: "Iris match", file, group: "转场", note: "扩大圆形遮罩，保持中央定位点。比较背景的相对位移。", durationInFrames: 180, defaults: { depart: 64, parallax: true }, ranges: { depart: { min: 50, max: 80, unit: "帧", label: "扩张时刻" } }, switches: { parallax: "相对位移" }, poster: 64, cues: [[20,"预备"],[64,"扩张"],[113,"全景"]], cuesFor: v => [[20,"预备"],[Number(v.depart),"扩张"],[Number(v.depart) + 49,"全景"]] }, Iris, 2),
   { ...sync, sound: true, component: function Clip(v) {
     const values = { ...sync.defaults, ...v }, hit = synchronizedBeat(values).frame;
-    const src = useMemo(() => monoWav(clickPcm(sync.durationInFrames, beats, [hit]), rate), [hit]);
+    const src = useMemo(() => clickTrack(sync.durationInFrames, beats, [hit]), [hit]);
     return <><sync.component {...values} /><Audio src={src} /></>;
   } },
 ];
